@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Annual Day Invitation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f7b42c, #fc575e);
+      color: white;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      color: #333;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .name {
+      color: #fc575e;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      width: 80%;
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #fc575e;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f7b42c;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="inviteCard">
+    <h2>🏫 St. Mary’s School</h2>
+    <h3>✨ Annual Day Celebration 2025 ✨</h3>
+    <p>Dear <span class="name" id="guestName">Guest</span>,</p>
+    <p>We warmly invite you to join us for our Annual Day Celebration!</p>
+    <p><b>Date:</b> 20th November 2025<br>
+       <b>Time:</b> 5:00 PM<br>
+       <b>Venue:</b> School Auditorium</p>
+    <p>Chief Guest: Mr. Rajesh Kumar (District Collector)</p>
+    <p>We look forward to celebrating this wonderful day with you!</p>
+  </div>
+
+  <div class="btn-group">
+    <input type="text" id="nameInput" placeholder="Enter your name here..." />
+    <button onclick="updateName()">Show My Invitation</button>
+    <button onclick="downloadInvite()">Download Invitation</button>
+  </div>
+
+  <script>
+    const inputField = document.getElementById("nameInput");
+    const guestName = document.getElementById("guestName");
+
+    // Load saved name (if exists)
+    window.onload = function() {
+      const savedName = localStorage.getItem("guestName");
+      if (savedName) {
+        guestName.textContent = savedName;
+        inputField.value = savedName;
+      }
+    };
+
+    // Update and save name
+    function updateName() {
+      const name = inputField.value.trim();
+      guestName.textContent = name || "Guest";
+      localStorage.setItem("guestName", name);
+    }
+
+    // Download as image
+    function downloadInvite() {
+      const card = document.getElementById("inviteCard");
+      html2canvas(card, { scale: 3 }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "AnnualDayInvitation.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
